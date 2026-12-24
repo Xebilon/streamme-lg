@@ -35,6 +35,7 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - [Using the remote](#using-the-remote)
 - [Updating](#updating)
 - [Settings](#settings)
+- [Known bugs and beta features](#known-bugs-and-beta-features)
 - [Troubleshooting](#troubleshooting)
 - [Privacy](#privacy)
 - [Versions](#versions)
@@ -217,6 +218,31 @@ Settings are behind your profile picture at the top right of the screen. They ar
 | Profiles and parental lock | Profiles, and a PIN for adult categories |
 | Features | Every feature, with a switch and a **Show me** button |
 | App | Language, text size, updates, **LG Developer Mode**, the tour, help and About |
+
+## Known bugs and beta features
+
+This list shows what's known to be wrong right now, what you can do until it's fixed, and what is still beta. Found something else? [Open an issue](https://github.com/Xebilon/streamme-lg/issues) with your TV model, its webOS version and *Copy diagnostics* (Settings → App).
+
+> [!NOTE]
+> **StreamMe for LG is beta.** 2.0 is the first LG release. It has been tested on a simulated LG TV, but not yet on a real one, so expect a few rough edges. Every feature can be turned off in **Settings → Features**, and the rest of StreamMe keeps working.
+
+### Known bugs
+
+| What happens | What to do for now | Fixed in |
+|---|---|---|
+| **The guide stops updating when you come back to StreamMe.** What's on now and next, the progress bars, *On now* and *Tonight* show what was on when you left the app or turned the TV off (with Quick Start+, the TV keeps StreamMe in memory). New films and episodes only show up after 12 hours. | Open another page and go back (for example Home, then Live TV): the guide is redrawn with the right programmes. For new films and episodes, use *Refresh library* under your profile picture. | 2.0a: the guide keeps itself up to date, and you choose how often the library refreshes (off, or every 1, 3, 6 or 12 hours) |
+| **Channels with several versions:** one version (for example *SVT 2 HEVC*) can say *No guide info* even though another version of the same channel has a guide. | Hold OK on the channel, pick another version under *Versions*, and its guide shows. | 2.0a |
+| **Divider "channels" from the provider** (like `##### FAVORITES #####`) show up as channels with *No programme info*. | They're harmless; skip them. Your Favourites and your own channel lists don't include them. | 2.0a |
+
+### Beta features
+
+| Feature | Where it may go wrong | If it does |
+|---|---|---|
+| **Keep Developer Mode on** | It depends on StreamMe being allowed to read the Developer Mode key on your TV, which hasn't been tried on a real TV yet. | Check **Settings → App → LG Developer Mode** after the first day: it should say *Session OK* with the hours left. If it asks for the key, [paste it once](#keeping-it-installed-the-1000-hours). Until you've seen it work, also look at the hours left in webOS Dev Manager now and then, and press **Extend** in LG's Developer Mode app if they get low. |
+| **Playing with the TV's own player** | The formats a TV plays differ between models; a few streams may not start. | Pick another version of the channel or film (hold OK), or try the other stream format (HLS or MPEG-TS) in Settings → Live TV and guide. |
+| **Hold OK for the menu** | How long a "hold" is may feel different on your remote. | Use the red button (or Info) instead: it opens the same menu. |
+| **The Magic Remote's pointer** | Hover and click have only been tested without a real Magic Remote. | Use the arrows and OK; the pointer hides when you do. |
+| **Update notices** | New in this version. | Updates are always on the [releases page](https://github.com/Xebilon/streamme-lg/releases) too. |
 
 ## Troubleshooting
 
