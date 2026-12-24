@@ -1,0 +1,6 @@
+- **StreamMe is now on LG TVs.** The same StreamMe 2.0 as on Android: Home with posters and Continue watching, films, series, live TV, the TV guide, Tonight, profiles, and a switch for every feature.
+- **Made for the LG remote.** Hold OK on a poster or channel for its menu, CH+ and CH− change channel, and the coloured buttons open the guide (green), search (yellow) and My List (blue).
+- **The Magic Remote's pointer** works everywhere. Hold the wheel down on a poster for its menu.
+- **The TV's own video player** plays MPEG-TS, HLS, MKV, AVI and more, with the sound, subtitles and picture modes in one menu (hold OK while watching).
+- **Keeps Developer Mode on.** StreamMe renews LG's Developer Mode session once a day, so the TV doesn't remove it after 1,000 hours. See it in Settings → App.
+- **Tells you about updates**, with what's new and how to install them from your PC.

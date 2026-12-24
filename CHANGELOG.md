@@ -1,0 +1,21 @@
+# Changelog
+
+StreamMe for LG has the same version numbers as [StreamMe for Android](https://github.com/Xebilon/reelbox-android/blob/main/CHANGELOG.md): a new main version is 2.0, 3.0; smaller additions are 2.1, 2.2; fixes are 2.1a, 2.1b. Everything in the shared interface is described in the Android changelog too.
+
+## 2.0 · 24 Dec 2026 · first LG release
+
+The first StreamMe for LG webOS TVs, with everything in StreamMe 2.0:
+
+- Home with a banner, Continue watching, My List, Tonight and rows you choose; films and series with merged versions; search that also finds what's on in the guide.
+- Live TV with now and next, the TV guide, Tonight, favourites, your own channel lists, channel numbers, start over and replay.
+- Profiles, a PIN for adult categories, a tour and first-time tips, English and Swedish, and a switch for every feature in Settings → Features.
+
+Made for LG:
+
+- The LG remote: hold OK (or the red button) for the menu on a poster or channel; Back steps back and leaves the app on Home; CH+/CH− and up/down change channel while watching; Play, Pause, Stop, rewind and fast forward; green opens the guide, yellow search, blue My List.
+- The Magic Remote's pointer, with a long press on the wheel for the menu.
+- Playback with the TV's own video player (MPEG-TS, HLS, MKV, AVI, MP4 and more). Sound, subtitles, picture mode, sleep timer, speed and stream info are in one menu: hold OK while watching.
+- Sharp text at the TV's full resolution, starting at the Large text size.
+- Developer Mode kept on: once a day StreamMe renews LG's Developer Mode session (Settings → App → LG Developer Mode), with a way to paste the session key if the TV doesn't let StreamMe read it.
+- Update notices from this repository's releases, with what's new and how to install the update from a PC.
+- Left out on LG, because a webOS app can't use them: Cast, picture-in-picture, downloads, backups to a file, opening an M3U file, setting up the TV from a phone, and the frame-rate and Dolby passthrough settings (the TV's own settings handle those).

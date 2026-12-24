@@ -1,0 +1,6 @@
+{
+  "name": "app.streamme.lg.service",
+  "version": "1.0.0",
+  "description": "Keeps the LG Developer Mode session going so StreamMe isn't removed",
+  "main": "service.js"
+}

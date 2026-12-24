@@ -1,0 +1,307 @@
+<p align="center">
+  <img src="app/largeIcon.png" width="110" alt="StreamMe logo">
+</p>
+
+<h1 align="center">StreamMe for LG TVs</h1>
+
+<p align="center"><b>Your world. Your next obsession.</b><br>
+Films, series and live TV from your own IPTV provider, in one Netflix-style app for LG webOS TVs.</p>
+
+<p align="center">
+  <a href="https://github.com/Xebilon/streamme-lg/releases/latest"><b>Download the newest version</b></a> ·
+  <a href="#install-it-step-by-step">Install guide</a> ·
+  <a href="#using-the-remote">The remote</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="https://github.com/Xebilon/reelbox-android">StreamMe for Android</a>
+</p>
+
+![StreamMe on an LG TV: Home](docs/screenshots/home.jpg)
+
+StreamMe plays what your IPTV provider gives you with an **Xtream Codes** account and puts it in order: posters, a TV guide, Continue watching, My List, merged versions of the same film and much more. It brings no channels or films of its own.
+
+This is the LG version. It is the same StreamMe as the [Android app](https://github.com/Xebilon/reelbox-android), with the same look, the same features and the same version numbers, made for the LG remote and the Magic Remote and using the TV's own video player.
+
+> [!NOTE]
+> StreamMe isn't in the LG Content Store. You install it with LG's free **Developer Mode**, from a PC on the same network. It takes about 15 minutes the first time, and the guide below goes through every step. After that, StreamMe keeps Developer Mode going by itself.
+
+## Contents
+
+- [What you get](#what-you-get)
+- [What's different on an LG TV](#whats-different-on-an-lg-tv)
+- [Before you start](#before-you-start)
+- [Install it, step by step](#install-it-step-by-step)
+- [Keeping it installed: the 1,000 hours](#keeping-it-installed-the-1000-hours)
+- [The first start](#the-first-start)
+- [Using the remote](#using-the-remote)
+- [Updating](#updating)
+- [Settings](#settings)
+- [Troubleshooting](#troubleshooting)
+- [Privacy](#privacy)
+- [Versions](#versions)
+- [How this repository works](#how-this-repository-works)
+
+## What you get
+
+| | |
+|---|---|
+| ![Live TV](docs/screenshots/live.jpg) | ![TV guide](docs/screenshots/guide.jpg) |
+| ![The player's options](docs/screenshots/player.jpg) | ![Settings: Developer Mode](docs/screenshots/devmode.jpg) |
+
+**Home and the library**
+- A big banner with posters and backdrops, and rows for Continue watching, My List, new films, new episodes, Tonight on your channels, and more. Choose which rows you see and in what order.
+- Films and series with posters, ratings, plot, cast and "More like this".
+- **Merged versions:** the same film or channel in 4K, FHD, HEVC or another language becomes one poster or one channel, and you pick the version. The full names are kept, so you always see which version you're watching.
+- Search across films, series, channels and what's on in the guide, as you type.
+- Filters (genre, year, rating), Surprise me, collections, and badges for 4K, HDR, Dolby and new episodes.
+
+**Live TV and the guide**
+- A channel list with what's on now and next, and a full **TV guide** (grid) for every channel your provider has a guide for.
+- **Tonight**: what's on this evening on your favourite channels.
+- Favourites, your own channel lists, channel numbers (type a number to jump), the last channel, and choosing which countries you see.
+- **Start over** and **replay** for channels where your provider keeps recordings (catch-up).
+- Reminders for programmes, shown when they start while StreamMe is open.
+
+**In the player**
+- Full screen with the TV's own player, which plays MPEG-TS, HLS, MKV, AVI, MP4 and more.
+- Picture: Fit, Zoom, Stretch, 16:9 or 4:3, remembered for each title if you like.
+- Sound and subtitle tracks (when the stream has more than one), sleep timer, playback speed, stream info.
+- Next episode, with or without a countdown, and resume where you stopped.
+
+**Make it yours**
+- **Profiles** with their own My List, history and settings, and a PIN lock for adult categories.
+- **Every feature can be switched off** in Settings → Features, so if something doesn't work on your TV you can turn it off.
+- English and Swedish, four text sizes, a short tour and first-time tips.
+
+## What's different on an LG TV
+
+| On LG | Why |
+|---|---|
+| **Installed with Developer Mode** from a PC, not from the store | StreamMe isn't in the LG Content Store. |
+| **Keeps Developer Mode going by itself** | LG ends a Developer Mode session after 1,000 hours, and the TV then removes the app. StreamMe renews it once a day ([how](#keeping-it-installed-the-1000-hours)). |
+| **The TV's own video player** | It plays more formats than a web browser, including Dolby audio, which the TV handles. |
+| **Updates are installed from the PC** | StreamMe tells you when a new version is out, and you install it like the first time. Your sign-in and settings stay. |
+| **Hold OK** for the menu on a poster or channel | The LG remote has no menu key. The red button works too. |
+| Not on LG: Cast, picture-in-picture, downloads, file backups, setting up the TV from a phone, frame-rate matching and Dolby passthrough settings | These need parts of Android that a webOS app can't use. The TV's own picture and sound settings take care of frame rate and Dolby. |
+
+## Before you start
+
+You need:
+
+1. **An LG TV with webOS.** StreamMe is made for **webOS 25 and webOS 26** (2025 and 2026 models), and should also work on webOS 23 and 24 (2023 and 2024). On the TV, the version is under Settings → Support → TV information.
+2. **A PC** (Windows 10 or newer, macOS or Linux) on the **same home network** as the TV.
+3. **A free LG developer account.**
+4. **Your IPTV provider's sign-in** (Xtream Codes): the server address, your username and your password. A full playlist link (the one with `get.php?username=…`) works too.
+
+## Install it, step by step
+
+### 1. Make an LG developer account (once)
+
+On your PC or phone, go to **[webostv.developer.lge.com](https://webostv.developer.lge.com)**, choose **Sign In**, then **Create Account**, and follow the steps. It's free. Keep the e-mail address and password at hand; you need them on the TV.
+
+### 2. Turn on Developer Mode on the TV (once)
+
+1. On the TV, open the **LG Content Store** (called **Apps** on newer TVs) and search for **Developer Mode**. Install it.
+2. Open **Developer Mode** and sign in with your LG developer account.
+3. Turn on **Dev Mode Status**. The TV asks to restart; let it.
+4. Open **Developer Mode** again and turn on **Key Server**.
+5. Leave this screen open. It shows the TV's **IP address** and a **passphrase** (six letters and numbers), which you need in step 4.
+
+### 3. Install webOS Dev Manager on the PC (once)
+
+**webOS Dev Manager** is a free program that installs apps on a TV in Developer Mode. Download it from **[its releases page](https://github.com/webosbrew/dev-manager-desktop/releases/latest)**: the `.msi` file for Windows, the `.dmg` for a Mac, or the `.deb` or `.AppImage` for Linux. Install and open it.
+
+### 4. Connect the PC to the TV (once)
+
+In webOS Dev Manager, add a device:
+
+| Field | What to enter |
+|---|---|
+| Name | Anything, for example `Living room TV` |
+| IP address | The IP address on the TV's Developer Mode screen |
+| Port | `9922` (the default) |
+| Username | `prisoner` (the default) |
+| Passphrase | The passphrase on the TV's Developer Mode screen |
+
+Save. Dev Manager connects to the TV and shows its information, including how long the Developer Mode session has left.
+
+### 5. Download StreamMe
+
+On the PC, open the **[newest release](https://github.com/Xebilon/streamme-lg/releases/latest)** and download the file that ends in **`-lg.ipk`**, for example `StreamMe-2.0-lg.ipk`.
+
+### 6. Install it
+
+In webOS Dev Manager, open **Apps**, choose **install**, and pick the `.ipk` file (you can also drag the file onto the window). After a few seconds StreamMe is in the list.
+
+### 7. Open it
+
+On the TV, StreamMe is now with your other apps: press the **Home** button on the remote and find **StreamMe** in the list (on some TVs under **Apps** or at the end of the row). You can move it to where you want it, like any app.
+
+You can turn off **Key Server** in the Developer Mode app now if you like; turn it on again when you install an update.
+
+## Keeping it installed: the 1,000 hours
+
+LG lets a Developer Mode session run for **1,000 hours (about 41 days)**. When it runs out, the TV turns Developer Mode off and **removes the apps installed with it**. Normally you would open the Developer Mode app now and then and press **Extend**.
+
+**StreamMe does that for you.** Once a day, when you open StreamMe, it renews the session with LG, the same way the Developer Mode app's button does. You can see how it went in **Settings → App → LG Developer Mode**: the time left and when it was last renewed. There's a **Renew now** button too, and a switch, **Keep Developer Mode on**, in case you'd rather do it yourself.
+
+So: **open StreamMe at least once a month**, with the TV online, and it stays installed.
+
+<details>
+<summary><b>If StreamMe says it can't read the session key</b></summary>
+
+Renewing needs the TV's Developer Mode session key. StreamMe normally reads it on the TV by itself. If it can't on your TV, it asks you to paste it once:
+
+1. On the PC, open webOS Dev Manager and connect to the TV (Key Server on).
+2. Open the **Terminal** and type:
+   ```
+   cat /var/luna/preferences/devmode_enabled
+   ```
+3. It prints a long line of letters and numbers. That's the key.
+4. On the TV, go to **Settings → App → LG Developer Mode**, paste or type it into **Session key**, and choose **Save**.
+
+StreamMe keeps the key on the TV and only ever sends it to LG (developer.lge.com). If you turn Developer Mode off and on again in LG's app, the key changes; StreamMe will ask for the new one.
+</details>
+
+<details>
+<summary><b>If the session runs out anyway</b></summary>
+
+If the TV was off or offline for more than 41 days, or the switch was off, the TV removes StreamMe. Turn Developer Mode on again (step 2) and install StreamMe again (step 6). You'll need to sign in again.
+</details>
+
+## The first start
+
+1. **Sign in** with the server address, username and password from your provider. You can also paste your full playlist link (with `get.php?username=…`) into **Server**, and the rest fills in by itself.
+   > Tip: typing with the remote is slow. With the **LG ThinQ** app on your phone, you can usually type into the TV from the phone.
+2. **The tour.** A short tour shows the main things, and small tips come up the first time you open each page. You can take the tour again in Settings → App.
+3. **Choose your countries** (optional). If your provider has channels and films from many countries, StreamMe asks which you want to see. Change it any time in Settings → Live TV and guide.
+4. **Wait for the library** the first time. A big provider can have hundreds of thousands of titles; StreamMe loads them once and keeps them on the TV, so the next start is quick.
+
+## Using the remote
+
+| Button | What it does |
+|---|---|
+| **Arrows** | Move around. In the player: up and down change channel; left and right go back or forward 10 seconds in films and episodes. |
+| **OK** | Open or play. In the player: pause and play. |
+| **Hold OK** | The menu for a poster or a channel: My List, Favourites, your channel lists, versions, Hide. In the player: picture mode, sound and subtitles, sleep timer, speed and stream info. |
+| **Back** | Back one step: closes the player, a menu or a page. On Home it leaves StreamMe. |
+| **CH + / CH −** | Next or previous channel while watching. In lists, a page down or up. |
+| **0–9** | Jump straight to a channel number. |
+| **Play, Pause, Stop** | What they say. Stop closes the player. |
+| **⏪ ⏩** | Back or forward 30 seconds. |
+| **Red** or **Info** | The menu for a poster or channel (like holding OK). In the player: the options. |
+| **Green** | The TV guide |
+| **Yellow** | Search |
+| **Blue** | My List |
+| **Magic Remote pointer** | Point and click anywhere. Hold the wheel down on a poster or channel for its menu. When you use the arrows again, the pointer hides and the focus frame comes back. |
+
+## Updating
+
+When a new version is out, StreamMe shows **"StreamMe 2.1 is ready"** with what's new, once, when you open it (you can turn this off in Settings → App). To install it:
+
+1. On the PC, download the new `-lg.ipk` file from the [releases page](https://github.com/Xebilon/streamme-lg/releases/latest).
+2. In webOS Dev Manager, connect to the TV (turn **Key Server** on in the Developer Mode app if it's off) and install the file, as in [step 6](#6-install-it).
+
+Your sign-in, profiles, My List and settings stay. After the update, StreamMe shows what's new once.
+
+## Settings
+
+Settings are behind your profile picture at the top right of the screen. They are split into sections:
+
+| Section | What's in it |
+|---|---|
+| Player, picture and sound | Picture mode, subtitles (size, background), preferred languages, the next-episode countdown |
+| Live TV and guide | Stream format (HLS or MPEG-TS), countries, channel versions, the guide |
+| Films and series | Versions, merging, hidden titles |
+| Home and search | Which rows you see, the banner, where StreamMe starts |
+| Downloads and data | How much space StreamMe uses on the TV |
+| Profiles and parental lock | Profiles, and a PIN for adult categories |
+| Features | Every feature, with a switch and a **Show me** button |
+| App | Language, text size, updates, **LG Developer Mode**, the tour, help and About |
+
+## Troubleshooting
+
+<details>
+<summary><b>StreamMe has disappeared from the TV</b></summary>
+
+The Developer Mode session ran out, and the TV removed the apps installed with it. See [If the session runs out anyway](#keeping-it-installed-the-1000-hours).
+</details>
+
+<details>
+<summary><b>webOS Dev Manager can't connect to the TV</b></summary>
+
+- Open the Developer Mode app on the TV and check that **Key Server** is on.
+- Check the IP address: it can change when the TV restarts. Change it in Dev Manager if it has.
+- The PC and the TV must be on the same network (not a guest network).
+- If you turned Developer Mode off and on again, the passphrase is new: enter it again.
+</details>
+
+<details>
+<summary><b>"Couldn't renew the session"</b></summary>
+
+- The TV must be online. Try **Renew now** in Settings → App → LG Developer Mode.
+- If it says LG didn't accept the key, the key has changed (Developer Mode was turned off and on). Get the new one as described in [the 1,000 hours](#keeping-it-installed-the-1000-hours).
+- Until it works, you can renew in LG's Developer Mode app (the **Extend** button).
+</details>
+
+<details>
+<summary><b>A channel or film won't play</b></summary>
+
+- Try **Try again**. If the channel has other versions (HD, FHD, HEVC…), hold OK on it and pick another one.
+- In Settings → Live TV and guide, try the other stream format (HLS or MPEG-TS).
+- Some providers allow only one stream at a time on your account: stop watching on other devices.
+- A very few formats can't play on some TVs. The message tells you when the TV's player doesn't support a file.
+</details>
+
+<details>
+<summary><b>Text is too small or too big</b></summary>
+
+Settings → App → Text size. StreamMe starts at **Large** on LG TVs.
+</details>
+
+<details>
+<summary><b>Something else is wrong</b></summary>
+
+Turn off the feature that misbehaves in **Settings → Features** until it's fixed, and [open an issue](https://github.com/Xebilon/streamme-lg/issues) saying what happened, your TV model and its webOS version. **Settings → App → Copy diagnostics** shows a short report (with no passwords or account names) you can include.
+</details>
+
+## Privacy
+
+- StreamMe has **no server address built in** and no account of its own. It talks to your provider's server, and nothing else, for your films, channels and guide.
+- Your sign-in, lists, history and settings are kept **only on the TV**.
+- The **Developer Mode key** is only sent to LG (developer.lge.com), to renew the session.
+- Looking for updates asks GitHub for the list of releases of this repository. You can turn it off.
+- No ads, no tracking, no statistics.
+
+## Versions
+
+StreamMe for LG has the same version numbers as the Android app: **2.0** on LG is the same StreamMe as 2.0 on Android.
+
+- A new main version: 2.0, 3.0
+- Smaller additions: 2.1, 2.2
+- Fixes: 2.1a, 2.1b
+
+Each release also has a build number (`build-7` on the releases page), which StreamMe uses to tell versions apart. What changed in each version is in the [changelog](CHANGELOG.md).
+
+## How this repository works
+
+StreamMe's interface is shared with the Android app and lives in [reelbox-android](https://github.com/Xebilon/reelbox-android) (`web/Reelbox.html`). This repository holds only the LG parts:
+
+| Path | What it is |
+|---|---|
+| `app/` | The LG app's description (`appinfo.json`), icons and start screen |
+| `service/` | The small service on the TV that renews Developer Mode (`service.js`) |
+| `interface.ref` | Which version (commit) of the shared interface this release is built from |
+| `version.txt` | The version number |
+| `tools/build.sh` | Builds the `.ipk`: fetches the interface, adds the LG settings, and packages it with LG's tool (`ares-package`) |
+| `.github/workflows/` | GitHub Actions: every change to `main` builds a release |
+
+To build it yourself you need Node.js, Python 3 and curl:
+
+```
+tools/build.sh                                    # → dist/StreamMe-2.0-lg.ipk
+INTERFACE_FILE=path/to/Reelbox.html tools/build.sh   # build with a local copy of the interface
+```
+
+## Also on Android
+
+StreamMe for Android phones, tablets and TV boxes (Google TV, Android TV, Fire TV): **[reelbox-android](https://github.com/Xebilon/reelbox-android)**.

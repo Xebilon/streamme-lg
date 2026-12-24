@@ -1,0 +1,63 @@
+# Every change to main builds StreamMe for LG and publishes it as a release.
+# The release is named "StreamMe <version>" (from version.txt) and tagged build-<run number>;
+# StreamMe on the TV uses that build number to see that a newer version is out.
+name: Build StreamMe for LG
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the version
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(tr -d ' \r\n' < version.txt)
+          last=$(gh release view --repo "$GITHUB_REPOSITORY" --json name -q .name 2>/dev/null || true)
+          echo "Version $v (last release: ${last:-none})"
+          if [ "$last" = "StreamMe $v" ]; then
+            echo "::error::version.txt is still $v, the same as the last release. Raise it (for example 2.0 -> 2.0a, or 2.1) before changing main."
+            exit 1
+          fi
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Build the .ipk
+        env:
+          BUILD: ${{ github.run_number }}
+        run: tools/build.sh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v='${{ steps.ver.outputs.v }}'
+          n='${{ github.run_number }}'
+          ref=$(tr -d ' \r\n' < interface.ref)
+          {
+            echo "## What's new"
+            echo
+            cat RELEASE_NOTES.md
+            echo
+            echo "Built from commit ${GITHUB_SHA::7}, with the shared interface at ${ref::7} (version $v, build $n)."
+          } > notes.md
+          gh release create "build-$n" "dist/StreamMe-$v-lg.ipk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "StreamMe $v" --notes-file notes.md

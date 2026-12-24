@@ -1,0 +1,10 @@
+{
+  "id": "app.streamme.lg.service",
+  "description": "Keeps the LG Developer Mode session going so StreamMe isn't removed",
+  "services": [
+    {
+      "name": "app.streamme.lg.service",
+      "description": "Developer Mode session: check and renew"
+    }
+  ]
+}

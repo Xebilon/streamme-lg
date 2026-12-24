@@ -1,0 +1,30 @@
+# Changes on other branches are only built, to check them. The .ipk is kept with the run
+# (under Artifacts) for a week, for testing; nothing is released.
+name: Check
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the .ipk
+        env:
+          BUILD: '0'
+        run: tools/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreamMe-lg-test
+          path: dist/*.ipk
+          retention-days: 7
