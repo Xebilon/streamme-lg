@@ -56,21 +56,27 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - Filters (genre, year, rating), Surprise me, collections, and badges for 4K, HDR, Dolby and new episodes.
 
 **Live TV and the guide**
-- A channel list with what's on now and next, and a full **TV guide** (grid) for every channel your provider has a guide for.
+- A channel list with what's on now and next, and a full **TV guide** (grid) for every channel your provider has a guide for. It keeps itself up to date, also when you come back to StreamMe.
+- **Your own guide (XMLTV)** as a backup, off unless you turn it on: for channels where your provider has no guide, or ones you choose. The TV downloads and reads it for you once a day.
 - **Tonight**: what's on this evening on your favourite channels.
 - Favourites, your own channel lists, channel numbers (type a number to jump), the last channel, and choosing which countries you see.
 - **Start over** and **replay** for channels where your provider keeps recordings (catch-up).
-- Reminders for programmes, shown when they start while StreamMe is open.
+- Reminders for programmes, shown when they start while StreamMe is open, and (if you like) a 10-second countdown that switches to the programme.
 
 **In the player**
 - Full screen with the TV's own player, which plays MPEG-TS, HLS, MKV, AVI, MP4 and more.
+- **Changing channel** shows what's on now and next for a moment, and **OK** opens the channel list right in the player.
+- **Watch trailer** opens a film's trailer in the TV's YouTube app.
 - Picture: Fit, Zoom, Stretch, 16:9 or 4:3, remembered for each title if you like.
 - Sound and subtitle tracks (when the stream has more than one), sleep timer, playback speed, stream info.
 - Next episode, with or without a countdown, and resume where you stopped.
 
 **Make it yours**
-- **Profiles** with their own My List, history and settings, and a PIN lock for adult categories.
-- **Every feature can be switched off** in Settings → Features, so if something doesn't work on your TV you can turn it off.
+- **Profiles** with their own My List, history and settings, and a PIN lock for adult categories. **Kids profiles** show only the categories you choose.
+- **Sync through your own WebDAV** (off unless you turn it on): My List, favourites, channel lists and where you stopped follow you between the TV and StreamMe on your phone or TV box. Encrypted with your passphrase.
+- **The library refreshes by itself** (every 1, 3, 6 or 12 hours, or never), and **the screen dims on the menus** after a few quiet minutes, to protect OLED screens.
+- **Every feature can be switched off** in Settings → Features, so if something doesn't work on your TV you can turn it off. New ones are marked **Beta**.
+- **Report a problem** shows a QR code: scan it with your phone to open a bug report with the diagnostics filled in.
 - English and Swedish, four text sizes, a short tour and first-time tips.
 
 ## What's different on an LG TV
@@ -182,7 +188,7 @@ If the TV was off or offline for more than 41 days, or the switch was off, the T
 | Button | What it does |
 |---|---|
 | **Arrows** | Move around. In the player: up and down change channel; left and right go back or forward 10 seconds in films and episodes. |
-| **OK** | Open or play. In the player: pause and play. |
+| **OK** | Open or play. In the player: pause and play a film or episode; on live TV, the channel list. |
 | **Hold OK** | The menu for a poster or a channel: My List, Favourites, your channel lists, versions, Hide. In the player: picture mode, sound and subtitles, sleep timer, speed and stream info. |
 | **Back** | Back one step: closes the player, a menu or a page. On Home it leaves StreamMe. |
 | **CH + / CH −** | Next or previous channel while watching. In lists, a page down or up. |
@@ -224,15 +230,11 @@ Settings are behind your profile picture at the top right of the screen. They ar
 This list shows what's known to be wrong right now, what you can do until it's fixed, and what is still beta. Found something else? [Open an issue](https://github.com/Xebilon/streamme-lg/issues) with your TV model, its webOS version and *Copy diagnostics* (Settings → App).
 
 > [!NOTE]
-> **StreamMe for LG is beta.** 2.0 is the first LG release. It has been tested on a simulated LG TV, but not yet on a real one, so expect a few rough edges. Every feature can be turned off in **Settings → Features**, and the rest of StreamMe keeps working.
+> **StreamMe for LG is beta.** 2.0 was the first LG release. It has been tested on a simulated LG TV, but not yet on a real one, so expect a few rough edges. Every feature can be turned off in **Settings → Features**, and the rest of StreamMe keeps working.
 
 ### Known bugs
 
-| What happens | What to do for now | Fixed in |
-|---|---|---|
-| **The guide stops updating when you come back to StreamMe.** What's on now and next, the progress bars, *On now* and *Tonight* show what was on when you left the app or turned the TV off (with Quick Start+, the TV keeps StreamMe in memory). New films and episodes only show up after 12 hours. | Open another page and go back (for example Home, then Live TV): the guide is redrawn with the right programmes. For new films and episodes, use *Refresh library* under your profile picture. | 2.0a: the guide keeps itself up to date, and you choose how often the library refreshes (off, or every 1, 3, 6 or 12 hours) |
-| **Channels with several versions:** one version (for example *SVT 2 HEVC*) can say *No guide info* even though another version of the same channel has a guide. | Hold OK on the channel, pick another version under *Versions*, and its guide shows. | 2.0a |
-| **Divider "channels" from the provider** (like `##### FAVORITES #####`) show up as channels with *No programme info*. | They're harmless; skip them. Your Favourites and your own channel lists don't include them. | 2.0a |
+None known right now. The three bugs listed for 2.0 (the guide stopping when you came back to StreamMe, *No guide info* on some channel versions, and provider divider "channels") are fixed in 2.1.
 
 ### Beta features
 
@@ -246,7 +248,12 @@ This list shows what's known to be wrong right now, what you can do until it's f
 | **Start over and replay** | Catch-up streams in the TV's own player haven't been tried yet. | Watch the channel live, or turn off *Start over and replay*. |
 | **Hold OK for the menu** | How long a "hold" is may feel different on your remote. | Use the red button (or Info) instead: it opens the same menu. |
 | **The Magic Remote's pointer** | Hover and click have only been tested without a real Magic Remote. | Use the arrows and OK; the pointer hides when you do. |
-| **Update notices** | New in this version. | Updates are always on the [releases page](https://github.com/Xebilon/streamme-lg/releases) too. |
+| **Update notices** | New in 2.0. | Updates are always on the [releases page](https://github.com/Xebilon/streamme-lg/releases) too. |
+| **Channel list in the player** (new in 2.1) | OK on live TV opens it; holding OK still opens the options. | Turn off *Channel list in the player*. |
+| **Your own guide (XMLTV)** (new in 2.1, off unless you turn it on) | The TV's service downloads the guide; a very big guide takes a while, and a match by name can be wrong. | Fix a match by holding OK on the channel (*Guide*), or turn it off. |
+| **Sync with your own WebDAV** (new in 2.1, off unless you turn it on) | Goes through StreamMe's service on the TV; tested with a standard WebDAV server. | *Sync now* in Settings → Profiles, or turn it off. |
+| **Watch trailer** (new in 2.1) | Opens the TV's YouTube app, which some models may not allow. | Turn off *Watch trailer*. |
+| **Switch to the programme when it starts**, **Choose what kids profiles show** and **Dim the screen on menus** (new in 2.1) | New. | Each can be turned off in Settings → Features. |
 
 ## Troubleshooting
 
@@ -299,6 +306,7 @@ Turn off the feature that misbehaves in **Settings → Features** until it's fix
 - StreamMe has **no server address built in** and no account of its own. It talks to your provider's server, and nothing else, for your films, channels and guide.
 - Your sign-in, lists, history and settings are kept **only on the TV**.
 - The **Developer Mode key** is only sent to LG (developer.lge.com), to renew the session.
+- **Sync** (off unless you turn it on) sends one encrypted file to *your own* WebDAV storage, and nowhere else. **Your own guide** is downloaded from the address you enter. StreamMe's service on the TV only asks the addresses you typed in.
 - Looking for updates asks GitHub for the list of releases of this repository. You can turn it off.
 - No ads, no tracking, no statistics.
 
