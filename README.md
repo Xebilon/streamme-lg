@@ -240,6 +240,10 @@ This list shows what's known to be wrong right now, what you can do until it's f
 |---|---|---|
 | **Keep Developer Mode on** | It depends on StreamMe being allowed to read the Developer Mode key on your TV, which hasn't been tried on a real TV yet. | Check **Settings → App → LG Developer Mode** after the first day: it should say *Session OK* with the hours left. If it asks for the key, [paste it once](#keeping-it-installed-the-1000-hours). Until you've seen it work, also look at the hours left in webOS Dev Manager now and then, and press **Extend** in LG's Developer Mode app if they get low. |
 | **Playing with the TV's own player** | The formats a TV plays differ between models; a few streams may not start. | Pick another version of the channel or film (hold OK), or try the other stream format (HLS or MPEG-TS) in Settings → Live TV and guide. |
+| **Choosing sound and subtitle tracks** | The video plays in the TV's own player, and not every webOS version lets an app switch its tracks. | Use the stream's default track, or pick another version of the film or channel. |
+| **Picture modes** (Zoom, Stretch, 16:9, 4:3) | The TV's player may ignore them on some models. | Choose *Fit* again in the player's menu. |
+| **Playback speed** and **Stream info** | Some TVs don't share these details with the app, so speed may not change and stream info may be empty. | Turn off *Playback speed* or *Stream info* in Settings → Features. |
+| **Start over and replay** | Catch-up streams in the TV's own player haven't been tried yet. | Watch the channel live, or turn off *Start over and replay*. |
 | **Hold OK for the menu** | How long a "hold" is may feel different on your remote. | Use the red button (or Info) instead: it opens the same menu. |
 | **The Magic Remote's pointer** | Hover and click have only been tested without a real Magic Remote. | Use the arrows and OK; the pointer hides when you do. |
 | **Update notices** | New in this version. | Updates are always on the [releases page](https://github.com/Xebilon/streamme-lg/releases) too. |
