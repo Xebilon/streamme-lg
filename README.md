@@ -234,7 +234,14 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-None known right now. The three bugs listed for 2.0 (the guide stopping when you came back to StreamMe, *No guide info* on some channel versions, and provider divider "channels") are fixed in 2.1.
+Found while testing 2.1 in the Android app, which shares these parts with StreamMe for LG. The fixes are ready and come with **2.1a**.
+
+| What happens | What to do for now | Fixed in |
+|---|---|---|
+| **Trailer opens the wrong video.** The trailer link that comes with a film from the provider can point at another video. | Search YouTube yourself for the title, the year and "trailer", or turn off *Watch trailer*. | 2.1a: YouTube searches for the title, the year and "trailer" |
+| **Search needs the same spaces as the name:** *tv4* doesn't find *TV 4*. | Type it with a space (*TV 4*), or fewer letters (*tv*). | 2.1a: spaces, dashes and dots don't count |
+| **A channel says "No guide info" on every version**, while the version list says *guide from another version*. Usually your provider has no guide for that channel. | Add your own guide (XMLTV) for such channels in Settings → Live TV and guide. | 2.1a: the version list shows which versions really have a guide |
+| **"You're offline" can show although the TV is online.** | It's only a notice; everything still works. Turn off *Offline notice* in Settings → Features. | 2.1a: StreamMe checks that your provider really can't be reached first |
 
 ### Beta features
 
@@ -252,7 +259,7 @@ None known right now. The three bugs listed for 2.0 (the guide stopping when you
 | **Channel list in the player** (new in 2.1) | OK on live TV opens it; holding OK still opens the options. | Turn off *Channel list in the player*. |
 | **Your own guide (XMLTV)** (new in 2.1, off unless you turn it on) | The TV's service downloads the guide; a very big guide takes a while, and a match by name can be wrong. | Fix a match by holding OK on the channel (*Guide*), or turn it off. |
 | **Sync with your own WebDAV** (new in 2.1, off unless you turn it on) | Goes through StreamMe's service on the TV; tested with a standard WebDAV server. | *Sync now* in Settings → Profiles, or turn it off. |
-| **Watch trailer** (new in 2.1) | Opens the TV's YouTube app, which some models may not allow. | Turn off *Watch trailer*. |
+| **Watch trailer** (new in 2.1) | Opens the TV's YouTube app, which some models may not allow. See *Known bugs* too. | Turn off *Watch trailer*. |
 | **Switch to the programme when it starts**, **Choose what kids profiles show** and **Dim the screen on menus** (new in 2.1) | New. | Each can be turned off in Settings → Features. |
 
 ## Troubleshooting
