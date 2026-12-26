@@ -10,6 +10,8 @@ on:
     paths-ignore:
       - 'README.md'
       - 'docs/**'
+      - 'TERMS.md'
+      - 'LICENSE'
   workflow_dispatch:
 
 permissions:

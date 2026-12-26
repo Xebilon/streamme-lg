@@ -21,6 +21,10 @@ StreamMe plays what your IPTV provider gives you with an **Xtream Codes** accoun
 
 This is the LG version. It is the same StreamMe as the [Android app](https://github.com/Xebilon/reelbox-android), with the same look, the same features and the same version numbers, made for the LG remote and the Magic Remote and using the TV's own video player.
 
+> [!IMPORTANT]
+> **StreamMe is a player only.** It has no channels, films, series, playlists or guides of its own. It doesn't host, sell, link to or recommend any content or provider, and it isn't linked to any provider.
+> You sign in with a subscription or playlist you already have. Only play content you have the right to watch, and follow the law where you live. See the [Terms of use](TERMS.md).
+
 > [!NOTE]
 > StreamMe isn't in the LG Content Store. You install it with LG's free **Developer Mode**, from a PC on the same network. It takes about 15 minutes the first time, and the guide below goes through every step. After that, StreamMe keeps Developer Mode going by itself.
 
@@ -38,6 +42,7 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - [Known bugs and beta features](#known-bugs-and-beta-features)
 - [Troubleshooting](#troubleshooting)
 - [Privacy](#privacy)
+- [Terms of use and licence](#terms-of-use-and-licence)
 - [Versions](#versions)
 - [How this repository works](#how-this-repository-works)
 
@@ -177,11 +182,12 @@ If the TV was off or offline for more than 41 days, or the switch was off, the T
 
 ## The first start
 
-1. **Sign in** with the server address, username and password from your provider. You can also paste your full playlist link (with `get.php?username=…`) into **Server**, and the rest fills in by itself.
+1. **Before you start.** The first time, StreamMe says what it is: a player only, with no content of its own. Press **OK** on *I understand* (or read the terms first; the arrows scroll them).
+2. **Sign in** with the server address, username and password from your provider. You can also paste your full playlist link (with `get.php?username=…`) into **Server**, and the rest fills in by itself.
    > Tip: typing with the remote is slow. With the **LG ThinQ** app on your phone, you can usually type into the TV from the phone.
-2. **The tour.** A short tour shows the main things, and small tips come up the first time you open each page. You can take the tour again in Settings → App.
-3. **Choose your countries** (optional). If your provider has channels and films from many countries, StreamMe asks which you want to see. Change it any time in Settings → Live TV and guide.
-4. **Wait for the library** the first time. A big provider can have hundreds of thousands of titles; StreamMe loads them once and keeps them on the TV, so the next start is quick.
+3. **The tour.** A short tour shows the main things, and small tips come up the first time you open each page. You can take the tour again in Settings → App.
+4. **Choose your countries** (optional). If your provider has channels and films from many countries, StreamMe asks which you want to see. Change it any time in Settings → Live TV and guide.
+5. **Wait for the library** the first time. A big provider can have hundreds of thousands of titles; StreamMe loads them once and keeps them on the TV, so the next start is quick.
 
 ## Using the remote
 
@@ -234,14 +240,14 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-Found while testing 2.1 in the Android app, which shares these parts with StreamMe for LG. The fixes are ready and come with **2.1a**.
+None known right now. These were found while testing 2.1 in the Android app, which shares these parts with StreamMe for LG, and are fixed in **2.1a**:
 
-| What happens | What to do for now | Fixed in |
-|---|---|---|
-| **Trailer opens the wrong video.** The trailer link that comes with a film from the provider can point at another video. | Search YouTube yourself for the title, the year and "trailer", or turn off *Watch trailer*. | 2.1a: YouTube searches for the title, the year and "trailer" |
-| **Search needs the same spaces as the name:** *tv4* doesn't find *TV 4*. | Type it with a space (*TV 4*), or fewer letters (*tv*). | 2.1a: spaces, dashes and dots don't count |
-| **A channel says "No guide info" on every version**, while the version list says *guide from another version*. Usually your provider has no guide for that channel. | Add your own guide (XMLTV) for such channels in Settings → Live TV and guide. | 2.1a: the version list shows which versions really have a guide |
-| **"You're offline" can show although the TV is online.** | It's only a notice; everything still works. Turn off *Offline notice* in Settings → Features. | 2.1a: StreamMe checks that your provider really can't be reached first |
+| What happened | Fixed in 2.1a |
+|---|---|
+| **Trailer opened the wrong video.** The trailer link that came with a film from the provider could point at another video. | YouTube searches for the title, the year and "trailer". |
+| **Search needed the same spaces as the name:** *tv4* didn't find *TV 4*. | Spaces, dashes and dots don't count. |
+| **A channel version said "No guide info"** while another version of it had a guide. | Each version asks the others in turn until one has listings, and StreamMe remembers which one worked. The version list shows which versions really have a guide, and StreamMe tells you once when channels have none: you can add a guide of your own (XMLTV). |
+| **"You're offline" could show although the TV was online.** | StreamMe checks that your provider really can't be reached first. |
 
 ### Beta features
 
@@ -259,7 +265,7 @@ Found while testing 2.1 in the Android app, which shares these parts with Stream
 | **Channel list in the player** (new in 2.1) | OK on live TV opens it; holding OK still opens the options. | Turn off *Channel list in the player*. |
 | **Your own guide (XMLTV)** (new in 2.1, off unless you turn it on) | The TV's service downloads the guide; a very big guide takes a while, and a match by name can be wrong. | Fix a match by holding OK on the channel (*Guide*), or turn it off. |
 | **Sync with your own WebDAV** (new in 2.1, off unless you turn it on) | Goes through StreamMe's service on the TV; tested with a standard WebDAV server. | *Sync now* in Settings → Profiles, or turn it off. |
-| **Watch trailer** (new in 2.1) | Opens the TV's YouTube app, which some models may not allow. See *Known bugs* too. | Turn off *Watch trailer*. |
+| **Watch trailer** (new in 2.1, a YouTube search since 2.1a) | Opens a search in the TV's YouTube app, which some models may not allow. | Turn off *Watch trailer*. |
 | **Switch to the programme when it starts**, **Choose what kids profiles show** and **Dim the screen on menus** (new in 2.1) | New. | Each can be turned off in Settings → Features. |
 
 ## Troubleshooting
@@ -310,12 +316,20 @@ Turn off the feature that misbehaves in **Settings → Features** until it's fix
 
 ## Privacy
 
-- StreamMe has **no server address built in** and no account of its own. It talks to your provider's server, and nothing else, for your films, channels and guide.
+- StreamMe has **no server address built in** and no account of its own. It talks to your provider's server, and nothing else, for your films, channels and guide. The QR code and player parts of the page come from **jsDelivr**, and trailers open in the TV's **YouTube** app.
 - Your sign-in, lists, history and settings are kept **only on the TV**.
 - The **Developer Mode key** is only sent to LG (developer.lge.com), to renew the session.
 - **Sync** (off unless you turn it on) sends one encrypted file to *your own* WebDAV storage, and nowhere else. **Your own guide** is downloaded from the address you enter. StreamMe's service on the TV only asks the addresses you typed in.
 - Looking for updates asks GitHub for the list of releases of this repository. You can turn it off.
 - No ads, no tracking, no statistics.
+
+## Terms of use and licence
+
+Using StreamMe means accepting its **[Terms of use](TERMS.md)** (in English and Swedish). In short: StreamMe is a player only, with no content of its own; you bring your own subscription or playlist and are responsible for having the right to watch what you play; and it's free and comes as it is, without any warranty. The TV shows a short notice once before you sign in (and once to everyone who updates to 2.1a). *Terms of use*, *Privacy* and *Open-source licences* are in **Settings → App → About**.
+
+**Licence.** StreamMe for LG is free software under the [GNU General Public License version 3](LICENSE), like [StreamMe for Android](https://github.com/Xebilon/reelbox-android). You may use, study, share and change it. If you share a changed version, it has to stay under the same licence, with its source code. The page uses hls.js and mpegts.js (Apache 2.0) and qrcode-generator (MIT).
+
+**In this repository**, issues, pull requests and discussions that name, link to or recommend providers, playlists or other sources are closed. Screenshots and examples only use made-up titles.
 
 ## Versions
 
