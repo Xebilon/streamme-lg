@@ -1,11 +1,13 @@
-StreamMe **2.1a** for LG fixes the bugs found while testing 2.1, takes each channel's guide from whichever version really has one, and adds terms of use. StreamMe is now open source under the GNU GPL version 3.
+StreamMe **2.2** for LG switches to another version by itself when something won't play, skips intros, pauses live TV, and adds themes, a genre filter and Ask StreamMe. The app is now in English only. Everything new has a **Beta** tag and its own switch in Settings → Features.
 
-### Fixed
-- **Search finds channels however the name is written:** *tv4* finds both *TV4* and *TV 4*. Spaces, dashes and dots don't count.
-- **Watch trailer** no longer opens the wrong video: the TV's YouTube app searches for the title, the year and "trailer".
-- **No more "You're offline" while the TV is online.** StreamMe first checks that your provider really can't be reached.
-- **The guide for every version of a channel:** a version without its own guide asks the other versions in turn until one has listings, in the channel list, the TV guide and the player. StreamMe remembers which version worked.
-- **The version list shows which versions really have a guide**, and StreamMe tells you once when channels have no guide at all: you can add a guide of your own (XMLTV). StreamMe doesn't provide one.
+### New
+- **Switch version by itself:** when a channel or film won't start, freezes or gives an error, StreamMe tries another version of it and tells you which. Choose how quickly in Settings → Player: *Quick* (5 s), *Normal* (8 s) or *Patient* (15 s).
+- **Skip intro** and **Skip recap**, with times per episode from TheIntroDB, a free shared database, and the next episode's countdown when the credits start.
+- **Pause live TV** on channels with catch-up: Pause, then Play to carry on from there, or Rewind to go back about 30 seconds. Back returns to live.
+- **Themes:** Dark, True black or Light, with one of 8 colours, for each profile. Settings → App.
+- **Genre filter** in Filters: several genres at once, or rule one out.
+- **Ask StreamMe** (✦ in the search bar): type what you'd like to watch, or pick a suggestion with the remote, then narrow it down.
+- **Sleep timer:** the sound fades out over the last 45 seconds.
 
 ### Changed
-- **Terms of use:** the first time, StreamMe says what it is: a player only, with no channels, films or series of its own and no link to any provider. You press *I understand* once. *Terms of use*, *Privacy* and *Open-source licences* are in Settings → App → About.
+- **English only.** The Swedish language pack is gone. Dates and times still follow the TV's region.

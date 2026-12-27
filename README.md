@@ -58,22 +58,25 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - Films and series with posters, ratings, plot, cast and "More like this".
 - **Merged versions:** the same film or channel in 4K, FHD, HEVC or another language becomes one poster or one channel, and you pick the version. The full names are kept, so you always see which version you're watching.
 - Search across films, series, channels and what's on in the guide, as you type.
-- Filters (genre, year, rating), Surprise me, collections, and badges for 4K, HDR, Dolby and new episodes.
+- Filters (genre, year, rating), Surprise me, collections, and badges for 4K, HDR, Dolby and new episodes. The **genre filter** takes several genres at once, or rules one out.
+- **Ask StreamMe** (✦ in the search bar): type what you'd like to watch, like *"a funny film from the 90s"* or *"something like Interstellar"*, or pick one of the suggestions with the remote, then narrow it down: *only series*, *newer*, *something else*. Nothing is sent anywhere.
 
 **Live TV and the guide**
 - A channel list with what's on now and next, and a full **TV guide** (grid) for every channel your provider has a guide for. It keeps itself up to date, also when you come back to StreamMe.
 - **Your own guide (XMLTV)** as a backup, off unless you turn it on: for channels where your provider has no guide, or ones you choose. The TV downloads and reads it for you once a day.
 - **Tonight**: what's on this evening on your favourite channels.
 - Favourites, your own channel lists, channel numbers (type a number to jump), the last channel, and choosing which countries you see.
-- **Start over** and **replay** for channels where your provider keeps recordings (catch-up).
+- **Start over** and **replay** for channels where your provider keeps recordings (catch-up), and **pause live TV** on those channels: press Pause, then Play to carry on from there, or Rewind to go back about 30 seconds. Back returns to live.
 - Reminders for programmes, shown when they start while StreamMe is open, and (if you like) a 10-second countdown that switches to the programme.
 
 **In the player**
 - Full screen with the TV's own player, which plays MPEG-TS, HLS, MKV, AVI, MP4 and more.
+- **Switches version by itself** when a channel or film won't play, and tells you which version it switched to. You choose how quickly: *Quick* (5 s), *Normal* (8 s) or *Patient* (15 s).
+- **Skip intro** and **Skip recap** during episodes TheIntroDB knows (a free shared database), and the next episode's countdown when the credits start.
 - **Changing channel** shows what's on now and next for a moment, and **OK** opens the channel list right in the player.
 - **Watch trailer** opens a film's trailer in the TV's YouTube app.
 - Picture: Fit, Zoom, Stretch, 16:9 or 4:3, remembered for each title if you like.
-- Sound and subtitle tracks (when the stream has more than one), sleep timer, playback speed, stream info.
+- Sound and subtitle tracks (when the stream has more than one), sleep timer (it fades the sound out at the end), playback speed, stream info.
 - Next episode, with or without a countdown, and resume where you stopped.
 
 **Make it yours**
@@ -82,7 +85,8 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - **The library refreshes by itself** (every 1, 3, 6 or 12 hours, or never), and **the screen dims on the menus** after a few quiet minutes, to protect OLED screens.
 - **Every feature can be switched off** in Settings → Features, so if something doesn't work on your TV you can turn it off. New ones are marked **Beta**.
 - **Report a problem** shows a QR code: scan it with your phone to open a bug report with the diagnostics filled in.
-- English and Swedish, four text sizes, a short tour and first-time tips.
+- **Themes:** Dark, True black (good for OLED TVs) or Light, with one of 8 colours, for each profile.
+- In English, with four text sizes, a short tour and first-time tips. Dates and times follow the TV's region.
 
 ## What's different on an LG TV
 
@@ -222,14 +226,14 @@ Settings are behind your profile picture at the top right of the screen. They ar
 
 | Section | What's in it |
 |---|---|
-| Player, picture and sound | Picture mode, subtitles (size, background), preferred languages, the next-episode countdown |
+| Player, picture and sound | Picture mode, subtitles (size, background), preferred languages, the next-episode countdown, skip intro, pause live TV, switching version by itself and how quickly |
 | Live TV and guide | Stream format (HLS or MPEG-TS), countries, channel versions, the guide |
 | Films and series | Versions, merging, hidden titles |
 | Home and search | Which rows you see, the banner, where StreamMe starts |
 | Downloads and data | How much space StreamMe uses on the TV |
 | Profiles and parental lock | Profiles, and a PIN for adult categories |
 | Features | Every feature, with a switch and a **Show me** button |
-| App | Language, text size, updates, **LG Developer Mode**, the tour, help and About |
+| App | Theme and colour, text size, updates, **LG Developer Mode**, the tour, help and About |
 
 ## Known bugs and beta features
 
@@ -240,19 +244,17 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-None known right now. These were found while testing 2.1 in the Android app, which shares these parts with StreamMe for LG, and are fixed in **2.1a**:
-
-| What happened | Fixed in 2.1a |
-|---|---|
-| **Trailer opened the wrong video.** The trailer link that came with a film from the provider could point at another video. | YouTube searches for the title, the year and "trailer". |
-| **Search needed the same spaces as the name:** *tv4* didn't find *TV 4*. | Spaces, dashes and dots don't count. |
-| **A channel version said "No guide info"** while another version of it had a guide. | Each version asks the others in turn until one has listings, and StreamMe remembers which one worked. The version list shows which versions really have a guide, and StreamMe tells you once when channels have none: you can add a guide of your own (XMLTV). |
-| **"You're offline" could show although the TV was online.** | StreamMe checks that your provider really can't be reached first. |
+None known right now. The bugs found while testing 2.1 were fixed in 2.1a.
 
 ### Beta features
 
 | Feature | Where it may go wrong | If it does |
 |---|---|---|
+| **Switch version by itself** (new in 2.2) | A provider that's slow to start every channel can make it switch too soon on *Quick*. | Choose *Patient* in Settings → Player, or turn it off. |
+| **Skip intro and recap** (new in 2.2) | Only episodes in TheIntroDB get the button, and your provider's copy can be a few seconds different. | Turn it off. |
+| **Pause live TV** (new in 2.2) | Needs catch-up for that channel; some providers' catch-up lags a few minutes behind live, and then StreamMe goes back to live. | Turn it off. |
+| **Themes** (new in 2.2) | Light is new on a TV: some corner may still look made for a dark background. | Pick Dark again, or turn off *Themes*. |
+| **Genre filter** and **Ask StreamMe** (new in 2.2) | Films' genres are learned as you go; Ask StreamMe understands set English words and phrases, not everything. | Turn either off. |
 | **Keep Developer Mode on** | It depends on StreamMe being allowed to read the Developer Mode key on your TV, which hasn't been tried on a real TV yet. | Check **Settings → App → LG Developer Mode** after the first day: it should say *Session OK* with the hours left. If it asks for the key, [paste it once](#keeping-it-installed-the-1000-hours). Until you've seen it work, also look at the hours left in webOS Dev Manager now and then, and press **Extend** in LG's Developer Mode app if they get low. |
 | **Playing with the TV's own player** | The formats a TV plays differ between models; a few streams may not start. | Pick another version of the channel or film (hold OK), or try the other stream format (HLS or MPEG-TS) in Settings → Live TV and guide. |
 | **Choosing sound and subtitle tracks** | The video plays in the TV's own player, and not every webOS version lets an app switch its tracks. | Use the stream's default track, or pick another version of the film or channel. |
@@ -321,11 +323,12 @@ Turn off the feature that misbehaves in **Settings → Features** until it's fix
 - The **Developer Mode key** is only sent to LG (developer.lge.com), to renew the session.
 - **Sync** (off unless you turn it on) sends one encrypted file to *your own* WebDAV storage, and nowhere else. **Your own guide** is downloaded from the address you enter. StreamMe's service on the TV only asks the addresses you typed in.
 - Looking for updates asks GitHub for the list of releases of this repository. You can turn it off.
+- **Skip intro** asks TheIntroDB about the episode you're watching (the series' TMDB number, season and episode only). You can turn it off.
 - No ads, no tracking, no statistics.
 
 ## Terms of use and licence
 
-Using StreamMe means accepting its **[Terms of use](TERMS.md)** (in English and Swedish). In short: StreamMe is a player only, with no content of its own; you bring your own subscription or playlist and are responsible for having the right to watch what you play; and it's free and comes as it is, without any warranty. The TV shows a short notice once before you sign in (and once to everyone who updates to 2.1a). *Terms of use*, *Privacy* and *Open-source licences* are in **Settings → App → About**.
+Using StreamMe means accepting its **[Terms of use](TERMS.md)**. In short: StreamMe is a player only, with no content of its own; you bring your own subscription or playlist and are responsible for having the right to watch what you play; and it's free and comes as it is, without any warranty. The TV shows a short notice once before you sign in (and once to everyone who updates to 2.1a). *Terms of use*, *Privacy* and *Open-source licences* are in **Settings → App → About**.
 
 **Licence.** StreamMe for LG is free software under the [GNU General Public License version 3](LICENSE), like [StreamMe for Android](https://github.com/Xebilon/reelbox-android). You may use, study, share and change it. If you share a changed version, it has to stay under the same licence, with its source code. The page uses hls.js and mpegts.js (Apache 2.0) and qrcode-generator (MIT).
 
