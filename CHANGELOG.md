@@ -2,6 +2,13 @@
 
 StreamMe for LG has the same version numbers as [StreamMe for Android](https://github.com/Xebilon/reelbox-android/blob/main/CHANGELOG.md): a new main version is 2.0, 3.0; smaller additions are 2.1, 2.2; fixes are 2.1a, 2.1b. Everything in the shared interface is described in the Android changelog too.
 
+## 2.2a · 27 Dec 2026
+
+### Fixed
+- **Up goes back up again** through films and series, one row at a time, instead of jumping to the search bar. The poster you're on stays below the top bar.
+- **The arrows stay on the page:** they go to the top bar or the menu only when there's nothing more on the page that way. Down from the big banner on Home goes to the rows, not into the menu.
+- Moving up to the big banner on Home shows it whole, from the top of the page.
+
 ## 2.2 · 27 Dec 2026
 
 ### New

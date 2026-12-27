@@ -244,7 +244,7 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-None known right now. The bugs found while testing 2.1 were fixed in 2.1a.
+None known right now. The remote-control problems found while testing 2.2 on a TV were fixed in 2.2a.
 
 ### Beta features
 
