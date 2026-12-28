@@ -1,0 +1,11 @@
+{
+  "name": "streamme-lg-tools",
+  "private": true,
+  "description": "Build tools for StreamMe for LG: turns the shared page into one that also runs on older LG TVs (webOS 4 and newer)",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "acorn": "8.14.0",
+    "esbuild": "0.24.2"
+  }
+}

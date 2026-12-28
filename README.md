@@ -103,10 +103,22 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 
 You need:
 
-1. **An LG TV with webOS.** StreamMe is made for **webOS 25 and webOS 26** (2025 and 2026 models), and should also work on webOS 23 and 24 (2023 and 2024). On the TV, the version is under Settings → Support → TV information.
+1. **An LG TV with webOS 4 or newer** (2018 models and later). On the TV, the version is under Settings → Support → TV information (on older TVs: Settings → All settings → General → About this TV). See [Older LG TVs](#older-lg-tvs) for what differs on webOS 4, 5 and 6.
 2. **A PC** (Windows 10 or newer, macOS or Linux) on the **same home network** as the TV.
 3. **A free LG developer account.**
 4. **Your IPTV provider's sign-in** (Xtream Codes): the server address, your username and your password. A full playlist link (the one with `get.php?username=…`) works too.
+
+### Older LG TVs
+
+Each webOS version runs apps in the web engine it came with, and older ones are a lot older: webOS 4 (2018) has Chromium 53, webOS 5 (2020) has 68, webOS 6 (2021) has 79, webOS 22 has 87. Up to 2.3, StreamMe for LG needed webOS 22 or newer, and on older TVs it stayed on a **black screen**.
+
+Since 2.3a the LG app is built so it runs on all of them, from webOS 4 on:
+
+- its JavaScript is converted to what Chromium 53 understands, and small stand-ins fill in what those engines lack;
+- its layout has fallbacks for what they don't draw (newer grid and spacing rules, picture shapes, sizes that follow the screen), so it looks the same, with small differences in spacing;
+- if StreamMe still can't start on a TV, it says so on the screen, with what went wrong, instead of staying black. Please send that in an issue, with your TV's model.
+
+This was tested in the same web engines as webOS 4, 5, 6 and 22 on a computer (sign-in, Home, Movies and Series, filters, a film's page, Ask StreamMe, Live TV, the guide, search and the remote), and in a current engine for newer TVs. Playback itself uses the TV's own player, and on older models some stream formats may not play.
 
 ## Install it, step by step
 
@@ -244,7 +256,7 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-None known right now. The remote-control problems found while testing 2.2 on a TV were fixed in 2.2a.
+None known right now. Fixed in 2.3a: on LG TVs older than webOS 22, StreamMe stayed on a black screen.
 
 ### Beta features
 

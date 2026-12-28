@@ -2,6 +2,14 @@
 
 StreamMe for LG has the same version numbers as [StreamMe for Android](https://github.com/Xebilon/reelbox-android/blob/main/CHANGELOG.md): a new main version is 2.0, 3.0; smaller additions are 2.1, 2.2; fixes are 2.1a, 2.1b. Everything in the shared interface is described in the Android changelog too.
 
+## 2.3a · 28 Dec 2026
+
+### Fixed
+- **A black screen on webOS 4, 5 and 6:** those TVs run apps in an older web engine (Chromium 53 to 79), which couldn't read StreamMe's script at all. The LG app is now built for them: its script is converted for Chromium 53, stand-ins fill in what those engines lack, and the layout has fallbacks for what they don't draw, so it looks and works the same as on newer TVs, with small differences in spacing.
+- If StreamMe still can't start on a TV, it now says so on the screen, with what went wrong, instead of staying black.
+
+On newer TVs (webOS 22 and later) nothing changes.
+
 ## 2.3 · 28 Dec 2026
 
 ### New

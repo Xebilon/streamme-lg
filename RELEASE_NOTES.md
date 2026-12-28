@@ -1,12 +1,7 @@
-StreamMe **2.3** for LG brings advanced filters and a smarter Ask StreamMe, and opens the exact trailer.
-
-### New
-- **Advanced filters** on Movies and Series: genres (several at once, or rule one out), **released** (a quick span such as *1980s*, or *From* and *To* any year), **length**, and **with an actor or director**, next to language, quality, rating (now also 6+), service and *not watched*. They use each title's own details at your provider, not the names of its categories; films' details are looked up in the background (the films on the page you're on first) and kept on the TV.
-- **Ask StreamMe understands more:** *films like Alien* (the same genres first, then the same director and actors), *with Tom Cruise*, *by Ridley Scott*, *between 1985 and 1995*, *the 80s and 90s*, *short*, *about sharks*.
-- Fantasy, Mystery and History are genres of their own.
+StreamMe **2.3a** for LG starts on older LG TVs too: **webOS 4 (2018) and newer**. Up to 2.3 it needed webOS 22, and on older TVs it stayed on a black screen.
 
 ### Fixed
-- **Watch trailer:** opens your provider's own trailer, that exact video, in the TV's YouTube app, instead of a YouTube search by name. Titles without a trailer from the provider get no button.
-- **Down from the top bar** goes into the page, not into the menu on the left.
+- **A black screen on webOS 4, 5 and 6:** those TVs run apps in an older web engine (Chromium 53 to 79), which couldn't read StreamMe's script at all. The LG app is now built for them: its script is converted for Chromium 53, stand-ins fill in what those engines lack, and the layout has fallbacks for what they don't draw, so it looks and works the same as on newer TVs, with small differences in spacing.
+- If StreamMe still can't start on a TV, it now says so on the screen, with what went wrong, instead of staying black.
 
-Switching version by itself and Themes were confirmed on an Android TV box and are no longer beta there; on LG they stay beta until they're tried on a real LG TV.
+On newer TVs (webOS 22 and later) nothing changes.
