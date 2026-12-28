@@ -57,7 +57,10 @@ function parseCss(src) {
     }
     return out;
   }
-  return block();
+  // a stray } at the top: a browser skips it and reads on, so this does too (and says so: it's a slip in the page)
+  const all = block();
+  while (i < n) { console.warn('legacy.mjs: a stray } in the CSS, near: ' + JSON.stringify(src.slice(Math.max(0, i - 80), i))); all.push(...block()); }
+  return all;
 }
 // split at a character outside brackets and quotes
 function splitTop(s, ch) {
