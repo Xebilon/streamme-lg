@@ -54,7 +54,7 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 | ![The player's options](docs/screenshots/player.jpg) | ![Settings: Developer Mode](docs/screenshots/devmode.jpg) |
 
 **Home and the library**
-- A big banner with posters and backdrops, and rows for Continue watching, My List, new films, new episodes, Tonight on your channels, and more. Choose which rows you see and in what order.
+- A big banner with posters and backdrops, and rows for Continue watching, My List, new films, new episodes, and more. Choose which rows you see and in what order.
 - Films and series with posters, ratings, plot, cast and "More like this".
 - **Merged versions:** the same film or channel in 4K, FHD, HEVC or another language becomes one poster or one channel, and you pick the version. The full names are kept, so you always see which version you're watching.
 - Search across films, series, channels and what's on in the guide, as you type.
@@ -64,7 +64,7 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 **Live TV and the guide**
 - A channel list with what's on now and next, and a full **TV guide** (grid) for every channel your provider has a guide for. It keeps itself up to date, also when you come back to StreamMe.
 - **Your own guide (XMLTV)** as a backup, off unless you turn it on: for channels where your provider has no guide, or ones you choose. The TV downloads and reads it for you once a day.
-- **Tonight**: what's on this evening on your favourite channels.
+- **The channel's programmes beside the list:** stop on a channel for a second and it plays in a small player above them; now and next, then the rest of the day and tomorrow to move down through (OK on one: *Remind me*). OK on the channel fills the screen, Back puts it back beside the list.
 - Favourites, your own channel lists, channel numbers (type a number to jump), the last channel, and choosing which countries you see.
 - **Start over** and **replay** for channels where your provider keeps recordings (catch-up), and **pause live TV** on those channels: press Pause, then Play to carry on from there, or Rewind to go back about 30 seconds. Back returns to live.
 - Reminders for programmes, shown when they start while StreamMe is open, and (if you like) a 10-second countdown that switches to the programme.
@@ -103,10 +103,24 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 
 You need:
 
-1. **An LG TV with webOS.** StreamMe is made for **webOS 25 and webOS 26** (2025 and 2026 models), and should also work on webOS 23 and 24 (2023 and 2024). On the TV, the version is under Settings → Support → TV information.
+1. **An LG TV with webOS 4 or newer** (2018 models and later). On the TV, the version is under Settings → Support → TV information (on older TVs: Settings → All settings → General → About this TV). See [Older LG TVs](#older-lg-tvs) for what differs on webOS 4, 5 and 6.
 2. **A PC** (Windows 10 or newer, macOS or Linux) on the **same home network** as the TV.
 3. **A free LG developer account.**
 4. **Your IPTV provider's sign-in** (Xtream Codes): the server address, your username and your password. A full playlist link (the one with `get.php?username=…`) works too.
+
+### Older LG TVs
+
+Each webOS version runs apps in the web engine it came with, and older ones are a lot older: webOS 4 (2018) has Chromium 53, webOS 5 (2020) has 68, webOS 6 (2021) has 79, webOS 22 has 87. Up to 2.3, StreamMe for LG needed webOS 22 or newer, and on older TVs it stayed on a **black screen**.
+
+Since 2.4 the LG app is built so it runs on all of them, from webOS 4 on:
+
+- its JavaScript is converted to what Chromium 53 understands, and small stand-ins fill in what those engines lack;
+- its layout has fallbacks for what they don't draw (newer grid and spacing rules, picture shapes, sizes that follow the screen), so it looks the same, with small differences in spacing;
+- if StreamMe still can't start on a TV, it says so on the screen, with what went wrong, instead of staying black. Please send that in an issue, with your TV's model.
+
+At the start, StreamMe checks what the TV's web engine can do and keeps only the fallbacks that engine needs; a newer TV keeps almost none, so they don't slow it down. On every LG TV, StreamMe also leaves out what a TV draws slowly: there's no blur, and *Follow what you're on* (Home's background changing to the title you move to) is off at first. You can turn it on in Settings → Features.
+
+This was tested in the same web engines as webOS 4, 5, 6 and 22 on a computer (sign-in, Home, Movies and Series, filters, a film's page, Ask StreamMe, Live TV, the guide, search, the remote and the pointer, and the player's menus), slowed down to a TV's speed, and in a current engine for newer TVs. A test version ran on a real LG TV, which is where the 2.4 fixes for the player and the windows came from. Playback itself uses the TV's own player, and on older models some stream formats may not play.
 
 ## Install it, step by step
 
@@ -222,7 +236,7 @@ Your sign-in, profiles, My List and settings stay. After the update, StreamMe sh
 
 ## Settings
 
-Settings are behind your profile picture at the top right of the screen. They are split into sections:
+Settings is the gear at the bottom of the menu on the left (your profile picture at the top right has it too). It fills the screen, with its sections on the left and the one you're in on the right; Back goes from the options to the sections, and then out. The sections:
 
 | Section | What's in it |
 |---|---|
@@ -244,7 +258,7 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-None known right now. The remote-control problems found while testing 2.2 on a TV were fixed in 2.2a.
+None known right now. Fixed in 2.4: on LG TVs older than webOS 22, StreamMe stayed on a black screen; a black box behind the channel banner; the player's settings menu running off the screen; windows opening and closing by themselves; slowness.
 
 ### Beta features
 
@@ -307,7 +321,7 @@ The Developer Mode session ran out, and the TV removed the apps installed with i
 <details>
 <summary><b>Text is too small or too big</b></summary>
 
-Settings → App → Text size. StreamMe starts at **Large** on LG TVs.
+Settings → App → Text size. StreamMe starts at **Small** on LG TVs (since 2.4: the TV already makes everything bigger for the distance you sit at).
 </details>
 
 <details>
