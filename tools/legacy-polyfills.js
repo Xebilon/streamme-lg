@@ -229,7 +229,23 @@
   if (!sup('width', 'min(1px, 2px)')) H.classList.add('nomath');
   if (!sup('position', 'sticky')) H.classList.add('nosticky');
   if (!selOk(':focus-visible') || !selOk(':focus-within')) H.classList.add('oldsel');
-  function marks() { try { if (!flexGap()) H.classList.add('nogap'); } catch (e) {} }
+  function marks() { try { if (!flexGap()) H.classList.add('nogap'); } catch (e) {} dropUnused(); }
+  // the fallbacks this TV doesn't need come out of the style sheet: there are hundreds of them, and a web engine checks
+  // rules like these against every element each time something on the screen changes, which makes a TV a lot slower
+  function dropUnused() {
+    var off = ['nogap', 'nogrid', 'noar', 'nomath', 'nosticky', 'oldsel'].filter(function (c) { return !H.classList.contains(c); });
+    if (!off.length) return;
+    var re = new RegExp('^\\s*html\\.(' + off.join('|') + ')(?![\\w-])'), n = 0;
+    function walk(list, owner) {
+      for (var i = list.length - 1; i >= 0; i--) {
+        var r = list[i];
+        if (r.type === 1) { if (r.selectorText && r.selectorText.split(',').every(function (x) { return re.test(x); })) { owner.deleteRule(i); n++; } }
+        else if (r.cssRules) walk(r.cssRules, r);
+      }
+    }
+    for (var k = 0; k < D.styleSheets.length; k++) { try { walk(D.styleSheets[k].cssRules, D.styleSheets[k]); } catch (e) {} }
+    W.__smDropped = n;
+  }
   if (D.body) marks(); else D.addEventListener('DOMContentLoaded', marks);
 
   // min() / max() / clamp() (Chromium 79): worked out here, for this TV's window and text size (the page is zoomed
