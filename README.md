@@ -118,7 +118,9 @@ Since 2.3a the LG app is built so it runs on all of them, from webOS 4 on:
 - its layout has fallbacks for what they don't draw (newer grid and spacing rules, picture shapes, sizes that follow the screen), so it looks the same, with small differences in spacing;
 - if StreamMe still can't start on a TV, it says so on the screen, with what went wrong, instead of staying black. Please send that in an issue, with your TV's model.
 
-This was tested in the same web engines as webOS 4, 5, 6 and 22 on a computer (sign-in, Home, Movies and Series, filters, a film's page, Ask StreamMe, Live TV, the guide, search and the remote), and in a current engine for newer TVs. Playback itself uses the TV's own player, and on older models some stream formats may not play.
+On every LG TV, StreamMe also leaves out what a TV draws slowly: there's no blur, and *Follow what you're on* (Home's background changing to the title you move to) is off at first. You can turn it on in Settings → Features.
+
+This was tested in the same web engines as webOS 4, 5, 6 and 22 on a computer (sign-in, Home, Movies and Series, filters, a film's page, Ask StreamMe, Live TV, the guide, search, the remote and the pointer, and the player's menus), slowed down to a TV's speed, and in a current engine for newer TVs. A test version ran on a real LG TV, which is where the 2.3a fixes for the player and the menus came from. Playback itself uses the TV's own player, and on older models some stream formats may not play.
 
 ## Install it, step by step
 
@@ -256,7 +258,7 @@ This list shows what's known to be wrong right now, what you can do until it's f
 
 ### Known bugs
 
-None known right now. Fixed in 2.3a: on LG TVs older than webOS 22, StreamMe stayed on a black screen.
+None known right now. Fixed in 2.3a: on LG TVs older than webOS 22, StreamMe stayed on a black screen; a black box behind the channel banner; the player's settings menu running off the screen; windows opening and closing by themselves; slowness.
 
 ### Beta features
 

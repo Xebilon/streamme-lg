@@ -211,8 +211,9 @@ function legacyCss(css) {
         else if (/^wrap/.test(wrap)) extra.push({ sel: each(x.sel, 'nogap', ' > *'), decls: [cg && { prop: 'margin-right', val: cg }, rg && { prop: 'margin-bottom', val: rg }].filter(Boolean) });
         else if (cg) {
           extra.push({ sel: each(x.sel, 'nogap', ' > * + *'), decls: [{ prop: 'margin-left', val: cg }] });
-          // an icon and words (no element of their own) in a button: the space after the icon
-          extra.push({ sel: ['svg', 'i', 'img'].map(t => each(x.sel, 'nogap', ` > ${t}:only-child`)).join(','), decls: [{ prop: 'margin-right', val: cg }] });
+          // an icon and words (no element of their own) in a button: the space after the icon (also an empty
+          // placeholder in the icon's place, so words line up with and without the icon)
+          extra.push({ sel: ['svg', 'i', 'img', 'span:empty'].map(t => each(x.sel, 'nogap', ` > ${t}:only-child`)).join(','), decls: [{ prop: 'margin-right', val: cg }] });
         }
         stats.gap++;
       }

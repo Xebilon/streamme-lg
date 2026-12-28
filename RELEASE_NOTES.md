@@ -1,7 +1,11 @@
-StreamMe **2.3a** for LG starts on older LG TVs too: **webOS 4 (2018) and newer**. Up to 2.3 it needed webOS 22, and on older TVs it stayed on a black screen.
+StreamMe **2.3a** for LG starts on older LG TVs too: **webOS 4 (2018) and newer**. Up to 2.3 it needed webOS 22, and on older TVs it stayed on a black screen. It also fixes what showed up on the first real LG TV: a black box over the video, a menu that ran off the screen, windows that opened and closed by themselves, and slowness.
 
 ### Fixed
 - **A black screen on webOS 4, 5 and 6:** those TVs run apps in an older web engine (Chromium 53 to 79), which couldn't read StreamMe's script at all. The LG app is now built for them: its script is converted for Chromium 53, stand-ins fill in what those engines lack, and the layout has fallbacks for what they don't draw, so it looks and works the same as on newer TVs, with small differences in spacing.
 - If StreamMe still can't start on a TV, it now says so on the screen, with what went wrong, instead of staying black.
-
-On newer TVs (webOS 22 and later) nothing changes.
+- **A black box behind the channel banner** while you watch: the frosted-glass look can't be drawn over the TV's own video. The LG app now uses plain see-through panels everywhere, which a TV also draws faster.
+- **The player's settings menu ran off the top of the screen:** it now fits and scrolls, and its options line up.
+- **The menu on the left:** it opens at once, the page behind it dims, and only the item you're on is lit up. The page you're in is marked with a bar.
+- **Windows opening and closing by themselves**, such as a film's page or its versions: while a window is open, nothing behind it reacts to OK, and a press made before a window was on the screen (when the TV is busy) no longer lands in it. The dark area around a window no longer closes it; Back or ✕ does. With the pointer on the screen, OK acts on what it points at, and one press counts once.
+- **Switch version by itself** gives a film more time in the TV's player, and more again while it's still loading, before it tries another version.
+- **Faster on a TV:** no blur effects, the big banner on Home doesn't change while you're moving around, and films' details are looked up in the background more slowly, and not while you're moving around. *Follow what you're on* (Home's background changing to the title you move to) is off at first on LG, because it slows the TV down; turn it on in Settings → Features.
