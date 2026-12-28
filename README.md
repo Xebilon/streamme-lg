@@ -58,7 +58,7 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - Films and series with posters, ratings, plot, cast and "More like this".
 - **Merged versions:** the same film or channel in 4K, FHD, HEVC or another language becomes one poster or one channel, and you pick the version. The full names are kept, so you always see which version you're watching.
 - Search across films, series, channels and what's on in the guide, as you type.
-- Filters (genre, year, rating), Surprise me, collections, and badges for 4K, HDR, Dolby and new episodes. The **genre filter** takes several genres at once, or rules one out.
+- **Advanced filters** (genre, released from any year to any year, length, an actor or director, rating, language), Surprise me, collections, and badges for 4K, HDR, Dolby and new episodes. The genre filter takes several genres at once, or rules one out. **Ask StreamMe** understands *films like Alien*, *with Tom Cruise*, *between 1985 and 1995*, *about sharks* and more.
 - **Ask StreamMe** (✦ in the search bar): type what you'd like to watch, like *"a funny film from the 90s"* or *"something like Interstellar"*, or pick one of the suggestions with the remote, then narrow it down: *only series*, *newer*, *something else*. Nothing is sent anywhere.
 
 **Live TV and the guide**
@@ -74,7 +74,7 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 - **Switches version by itself** when a channel or film won't play, and tells you which version it switched to. You choose how quickly: *Quick* (5 s), *Normal* (8 s) or *Patient* (15 s).
 - **Skip intro** and **Skip recap** during episodes TheIntroDB knows (a free shared database), and the next episode's countdown when the credits start.
 - **Changing channel** shows what's on now and next for a moment, and **OK** opens the channel list right in the player.
-- **Watch trailer** opens a film's trailer in the TV's YouTube app.
+- **Watch trailer** opens your provider's own trailer for a film or series, that exact video, in the TV's YouTube app.
 - Picture: Fit, Zoom, Stretch, 16:9 or 4:3, remembered for each title if you like.
 - Sound and subtitle tracks (when the stream has more than one), sleep timer (it fades the sound out at the end), playback speed, stream info.
 - Next episode, with or without a countdown, and resume where you stopped.
@@ -254,7 +254,7 @@ None known right now. The remote-control problems found while testing 2.2 on a T
 | **Skip intro and recap** (new in 2.2) | Only episodes in TheIntroDB get the button, and your provider's copy can be a few seconds different. | Turn it off. |
 | **Pause live TV** (new in 2.2) | Needs catch-up for that channel; some providers' catch-up lags a few minutes behind live, and then StreamMe goes back to live. | Turn it off. |
 | **Themes** (new in 2.2) | Light is new on a TV: some corner may still look made for a dark background. | Pick Dark again, or turn off *Themes*. |
-| **Genre filter** and **Ask StreamMe** (new in 2.2) | Films' genres are learned as you go; Ask StreamMe understands set English words and phrases, not everything. | Turn either off. |
+| **Advanced filters** and **Ask StreamMe** (new in 2.2, more in 2.3) | The filter uses each title's own genres, not your provider's category names; films' genres are looked up in the background, the ones on your page first, and until then a genre filter leaves a film out. Ask StreamMe understands set English words and phrases, not everything. | Turn either off. |
 | **Keep Developer Mode on** | It depends on StreamMe being allowed to read the Developer Mode key on your TV, which hasn't been tried on a real TV yet. | Check **Settings → App → LG Developer Mode** after the first day: it should say *Session OK* with the hours left. If it asks for the key, [paste it once](#keeping-it-installed-the-1000-hours). Until you've seen it work, also look at the hours left in webOS Dev Manager now and then, and press **Extend** in LG's Developer Mode app if they get low. |
 | **Playing with the TV's own player** | The formats a TV plays differ between models; a few streams may not start. | Pick another version of the channel or film (hold OK), or try the other stream format (HLS or MPEG-TS) in Settings → Live TV and guide. |
 | **Choosing sound and subtitle tracks** | The video plays in the TV's own player, and not every webOS version lets an app switch its tracks. | Use the stream's default track, or pick another version of the film or channel. |
@@ -267,7 +267,7 @@ None known right now. The remote-control problems found while testing 2.2 on a T
 | **Channel list in the player** (new in 2.1) | OK on live TV opens it; holding OK still opens the options. | Turn off *Channel list in the player*. |
 | **Your own guide (XMLTV)** (new in 2.1, off unless you turn it on) | The TV's service downloads the guide; a very big guide takes a while, and a match by name can be wrong. | Fix a match by holding OK on the channel (*Guide*), or turn it off. |
 | **Sync with your own WebDAV** (new in 2.1, off unless you turn it on) | Goes through StreamMe's service on the TV; tested with a standard WebDAV server. | *Sync now* in Settings → Profiles, or turn it off. |
-| **Watch trailer** (new in 2.1, a YouTube search since 2.1a) | Opens a search in the TV's YouTube app, which some models may not allow. | Turn off *Watch trailer*. |
+| **Watch trailer** (new in 2.1; since 2.3 only your provider's own trailer) | Only titles your provider has a trailer for get the button. It opens that video in the TV's YouTube app, which some models may not allow. | Turn off *Watch trailer*. |
 | **Switch to the programme when it starts**, **Choose what kids profiles show** and **Dim the screen on menus** (new in 2.1) | New. | Each can be turned off in Settings → Features. |
 
 ## Troubleshooting
