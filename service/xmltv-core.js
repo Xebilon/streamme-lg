@@ -2,7 +2,8 @@
    Plain older JavaScript on purpose, so it also runs in the TV's Node.js. */
 function xmNorm(s) {
   s = String(s || '').toLowerCase();
-  s = s.replace(/^\s*[a-z]{2,4}\s*[|:\u2022\-\u2013]\s*/, '');
+  // the country in front: "SE: ", "SE | ", "|SE| ", "SE ▎", "┃SE┃ ", "SE • " (brackets go below)
+  s = s.replace(/^\s*[|\u2502\u2503\u2551\u258e\uff5c]?\s*[a-z]{2,4}\s*[|:\u2022\-\u2013\u2502\u2503\u2551\u258e\uff5c]+\s*/, '');
   s = s.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ');
   s = s.replace(/\b(hd|fhd|uhd|sd|hq|lq|4k|8k|hevc|h\.?26[45]|50fps|60fps|backup|raw)\b/g, ' ');
   try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* old engines */ }
