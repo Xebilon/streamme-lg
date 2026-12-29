@@ -80,11 +80,12 @@ service.register('session', function (message) {
 
 /* ------------------------------------------------------------------------------------------------
  * Asking other servers for StreamMe, because a TV app may only ask servers that allow it (CORS),
- * and WebDAV storage and guide (XMLTV) servers usually don't.
- *   luna://app.streamme.lg.service/http       { method, url, headers, body }  ->  { status, body }
+ * and WebDAV storage, guide (XMLTV) and subtitle servers usually don't.
+ *   luna://app.streamme.lg.service/http       { method, url, headers, body, b64 }  ->  { status, body }   (b64: the body as base64)
  *   luna://app.streamme.lg.service/xmltv      { url, want }  ->  { ok, chans, map, stats }   (reads your own guide)
  *   luna://app.streamme.lg.service/xmltvProg  { xids: [...] }  ->  { prog }   (its programmes, a few channels at a time)
- * Only addresses you typed into StreamMe are asked; nothing is sent anywhere else.
+ * Only addresses you typed into StreamMe (and SubDL and OpenSubtitles, with the keys you typed in, when you search
+ * subtitles) are asked; nothing is sent anywhere else.
  * ------------------------------------------------------------------------------------------------ */
 var http = require('http');
 var zlib = require('zlib');
@@ -118,7 +119,8 @@ service.register('http', function (message) {
     if (err) { message.respond({ returnValue: true, ok: false, why: 'network', errorText: String(err.message || err) }); return; }
     var chunks = [], size = 0;
     res.on('data', function (c) { size += c.length; if (size <= 8 * 1048576) chunks.push(c); });
-    res.on('end', function () { message.respond({ returnValue: true, ok: true, status: res.statusCode, body: Buffer.concat(chunks).toString('utf8') }); });
+    // b64: a file that isn't text (a subtitle zip), as base64
+    res.on('end', function () { message.respond({ returnValue: true, ok: true, status: res.statusCode, body: Buffer.concat(chunks).toString(p.b64 ? 'base64' : 'utf8') }); });
     res.on('error', function () { message.respond({ returnValue: true, ok: false, why: 'network' }); });
   });
 });

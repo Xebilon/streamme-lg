@@ -63,18 +63,20 @@ This is the LG version. It is the same StreamMe as the [Android app](https://git
 
 **Live TV and the guide**
 - A channel list with what's on now and next, and a full **TV guide** (grid) for every channel your provider has a guide for. It keeps itself up to date, also when you come back to StreamMe.
-- **Your own guide (XMLTV)** as a backup, off unless you turn it on: for channels where your provider has no guide, or ones you choose. The TV downloads and reads it for you once a day.
+- **Your own guide (XMLTV)** as a backup, off unless you turn it on: for channels where your provider has no guide, or ones you choose. Up to five guide addresses; a channel takes its guide from the first one that has it. The TV downloads and reads them for you once a day.
+- **A second provider**, off unless you add one: another subscription you have. Its channels and films become extra versions of the same ones in yours, to fall back on when one doesn't play.
 - **The channel's programmes beside the list:** stop on a channel for a second and it plays in a small player above them; now and next, then the rest of the day and tomorrow to move down through (OK on one: *Remind me*). OK on the channel fills the screen, Back puts it back beside the list.
 - Favourites, your own channel lists, channel numbers (type a number to jump), the last channel, and choosing which countries you see.
-- **Start over** and **replay** for channels where your provider keeps recordings (catch-up), and **pause live TV** on those channels: press Pause, then Play to carry on from there, or Rewind to go back about 30 seconds. Back returns to live.
-- Reminders for programmes, shown when they start while StreamMe is open, and (if you like) a 10-second countdown that switches to the programme.
+- **Start over** and **replay** for channels where your provider keeps recordings (catch-up), and **pause live TV** on those channels: press Pause, then Play to carry on from there, or Rewind to go back about 30 seconds. Back returns to live. A **Catch-up** list next to Favorites has only those channels, each with a clock-going-backwards mark and how many days back. If one version of a channel has no catch-up but another one has, StreamMe uses that one.
+- **The live TV bar:** in full screen on a channel with catch-up, the player's bar is the programme that's on. Left and Right move back and forward along it (the time and the programme show above it), and about a second later it plays from there. The end of the bar is live.
+- Reminders for programmes, shown when they start while StreamMe is open, in a window with *Watch now* and *Close*, and (if you like) a 10-second countdown that switches to the programme.
 
 **In the player**
 - Full screen with the TV's own player, which plays MPEG-TS, HLS, MKV, AVI, MP4 and more.
 - **Switches version by itself** when a channel or film won't play, and tells you which version it switched to. You choose how quickly: *Quick* (5 s), *Normal* (8 s) or *Patient* (15 s).
 - **Skip intro** and **Skip recap** during episodes TheIntroDB knows (a free shared database), and the next episode's countdown when the credits start.
 - **Changing channel** shows what's on now and next for a moment, and **OK** opens the channel list right in the player.
-- **Watch trailer** opens your provider's own trailer for a film or series, that exact video, in the TV's YouTube app.
+- **Subtitles from the internet**, off unless you turn it on: *Find subtitles* in the player's menu looks on SubDL, then OpenSubtitles, in your languages, with your own free accounts (Settings → Player, picture and sound → Subtitles). The menu can move them half a second earlier or later.
 - Picture: Fit, Zoom, Stretch, 16:9 or 4:3, remembered for each title if you like.
 - Sound and subtitle tracks (when the stream has more than one), sleep timer (it fades the sound out at the end), playback speed, stream info.
 - Next episode, with or without a countdown, and resume where you stopped.
@@ -262,11 +264,15 @@ None known right now. Fixed in 2.4: on LG TVs older than webOS 22, StreamMe stay
 
 ### Beta features
 
+Confirmed on a real LG TV, and no longer beta since 3.0: **skip intro and recap**, **pause live TV**, and **start over and replay**.
+
 | Feature | Where it may go wrong | If it does |
 |---|---|---|
 | **Switch version by itself** (new in 2.2) | A provider that's slow to start every channel can make it switch too soon on *Quick*. | Choose *Patient* in Settings → Player, or turn it off. |
-| **Skip intro and recap** (new in 2.2) | Only episodes in TheIntroDB get the button, and your provider's copy can be a few seconds different. | Turn it off. |
-| **Pause live TV** (new in 2.2) | Needs catch-up for that channel; some providers' catch-up lags a few minutes behind live, and then StreamMe goes back to live. | Turn it off. |
+| **The live TV bar** (new in 3.0) | Needs catch-up for that channel and a guide for the programme's times. Every move along it starts a new catch-up stream in the TV's player, which takes a moment. | Turn off *Live TV bar*; Rewind still goes back 30 seconds. |
+| **Subtitles from the internet** (new in 3.0, off unless you turn it on) | Goes through StreamMe's service on the TV. Not every title has subtitles there, and they can be a little out of step. Not yet tried on a real TV. | Move them in the player's menu, or turn it off. |
+| **A second provider** (new in 3.0, off unless you add one) | Matched by name (and TMDB number); a few may not match. | Pick another version, or turn it off. |
+| **Several guide addresses** (new in 3.0) | A guide that can't be read is skipped (the setup says which). | Remove that address. |
 | **Themes** (new in 2.2) | Light is new on a TV: some corner may still look made for a dark background. | Pick Dark again, or turn off *Themes*. |
 | **Advanced filters** and **Ask StreamMe** (new in 2.2, more in 2.3) | The filter uses each title's own genres, not your provider's category names; films' genres are looked up in the background, the ones on your page first, and until then a genre filter leaves a film out. Ask StreamMe understands set English words and phrases, not everything. | Turn either off. |
 | **Keep Developer Mode on** | It depends on StreamMe being allowed to read the Developer Mode key on your TV, which hasn't been tried on a real TV yet. | Check **Settings → App → LG Developer Mode** after the first day: it should say *Session OK* with the hours left. If it asks for the key, [paste it once](#keeping-it-installed-the-1000-hours). Until you've seen it work, also look at the hours left in webOS Dev Manager now and then, and press **Extend** in LG's Developer Mode app if they get low. |
@@ -274,14 +280,12 @@ None known right now. Fixed in 2.4: on LG TVs older than webOS 22, StreamMe stay
 | **Choosing sound and subtitle tracks** | The video plays in the TV's own player, and not every webOS version lets an app switch its tracks. | Use the stream's default track, or pick another version of the film or channel. |
 | **Picture modes** (Zoom, Stretch, 16:9, 4:3) | The TV's player may ignore them on some models. | Choose *Fit* again in the player's menu. |
 | **Playback speed** and **Stream info** | Some TVs don't share these details with the app, so speed may not change and stream info may be empty. | Turn off *Playback speed* or *Stream info* in Settings → Features. |
-| **Start over and replay** | Catch-up streams in the TV's own player haven't been tried yet. | Watch the channel live, or turn off *Start over and replay*. |
 | **Hold OK for the menu** | How long a "hold" is may feel different on your remote. | Use the red button (or Info) instead: it opens the same menu. |
 | **The Magic Remote's pointer** | Hover and click have only been tested without a real Magic Remote. | Use the arrows and OK; the pointer hides when you do. |
 | **Update notices** | New in 2.0. | Updates are always on the [releases page](https://github.com/Xebilon/streamme-lg/releases) too. |
 | **Channel list in the player** (new in 2.1) | OK on live TV opens it; holding OK still opens the options. | Turn off *Channel list in the player*. |
 | **Your own guide (XMLTV)** (new in 2.1, off unless you turn it on) | The TV's service downloads the guide; a very big guide takes a while, and a match by name can be wrong. | Fix a match by holding OK on the channel (*Guide*), or turn it off. |
 | **Sync with your own WebDAV** (new in 2.1, off unless you turn it on) | Goes through StreamMe's service on the TV; tested with a standard WebDAV server. | *Sync now* in Settings → Profiles, or turn it off. |
-| **Watch trailer** (new in 2.1; since 2.3 only your provider's own trailer) | Only titles your provider has a trailer for get the button. It opens that video in the TV's YouTube app, which some models may not allow. | Turn off *Watch trailer*. |
 | **Switch to the programme when it starts**, **Choose what kids profiles show** and **Dim the screen on menus** (new in 2.1) | New. | Each can be turned off in Settings → Features. |
 
 ## Troubleshooting
@@ -332,10 +336,10 @@ Turn off the feature that misbehaves in **Settings → Features** until it's fix
 
 ## Privacy
 
-- StreamMe has **no server address built in** and no account of its own. It talks to your provider's server, and nothing else, for your films, channels and guide. The QR code and player parts of the page come from **jsDelivr**, and trailers open in the TV's **YouTube** app.
+- StreamMe has **no server address built in** and no account of its own. It talks to your provider's server, and nothing else, for your films, channels and guide. The QR code and player parts of the page come from **jsDelivr**.
 - Your sign-in, lists, history and settings are kept **only on the TV**.
 - The **Developer Mode key** is only sent to LG (developer.lge.com), to renew the session.
-- **Sync** (off unless you turn it on) sends one encrypted file to *your own* WebDAV storage, and nowhere else. **Your own guide** is downloaded from the address you enter. StreamMe's service on the TV only asks the addresses you typed in.
+- **Sync** (off unless you turn it on) sends one encrypted file to *your own* WebDAV storage, and nowhere else. **Your own guide** is downloaded from the addresses you enter. A **second provider** you add is asked the same things as your main one. **Subtitles from the internet** (off unless you turn it on) asks SubDL and OpenSubtitles with your own keys, sending only the title's name, year, TMDB number, season and episode. StreamMe's service on the TV only asks the addresses you typed in, and those two subtitle sites when you search.
 - Looking for updates asks GitHub for the list of releases of this repository. You can turn it off.
 - **Skip intro** asks TheIntroDB about the episode you're watching (the series' TMDB number, season and episode only). You can turn it off.
 - No ads, no tracking, no statistics.
