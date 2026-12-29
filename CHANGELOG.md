@@ -2,6 +2,15 @@
 
 StreamMe for LG has the same version numbers as [StreamMe for Android](https://github.com/Xebilon/reelbox-android/blob/main/CHANGELOG.md): a new main version is 2.0, 3.0; smaller additions are 2.1, 2.2; fixes are 2.1a, 2.1b. Everything in the shared interface is described in the Android changelog too.
 
+## 3.0a · 29 Dec 2026 · build 9
+
+StreamMe **3.0a** for LG fixes your own guide (XMLTV): it was read and matched, but its programmes didn't show.
+
+### Fixed
+- **Your own guide now shows:** for channels your provider has no guide for, its programmes are in the channel list, the TV guide, beside the list and on the live TV bar. Before, the guide was loaded and its channels matched, but only a few places showed it. A channel you chose your own guide for shows it everywhere too. A channel your provider has a guide for still uses your provider's.
+- **More channels match:** channel names with the country written as |SE|, SE ▎ or ┃SE┃ in front now match the guide's channels, as SE: and SE | already did. To match more of yours, open the guide setup again and choose Load.
+- **The live TV bar** picks the right programme when a guide's programmes overlap.
+
 ## 3.0 · 29 Dec 2026 · build 8
 
 StreamMe **3.0** for LG lets you move back through live TV on the player's bar, finds subtitles on the internet, and can use a second provider as a backup. The trailer button is gone, and three features you tried on your TV are no longer beta.
